@@ -17,4 +17,10 @@ describe("Amazon part links", () => {
       "https://www.amazon.com/s?k=NZXT%20H5%20Flow%20(2024)",
     );
   });
+
+  it("uses search instead of a product listing for an invalid ASIN", () => {
+    const part = { name: "H5 Flow", brand: "NZXT", asin: "not-valid" };
+    assert.equal(hasAmazonListing(part), false);
+    assert.equal(amazonPartUrl(part), "https://www.amazon.com/s?k=NZXT%20H5%20Flow");
+  });
 });

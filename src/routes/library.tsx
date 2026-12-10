@@ -28,6 +28,7 @@ import { partSummary } from "@/components/pc/partSummary";
 import { PartThumb } from "@/components/pc/PartThumb";
 import { PriceEditDialog } from "@/components/pc/PriceEditDialog";
 import { AmazonPartLink } from "@/components/pc/AmazonPartLink";
+import { hasAmazonListing } from "@/lib/pc/amazon";
 import { Search, Plus, Pencil, Trash2, RefreshCw, DollarSign } from "lucide-react";
 import {
   AlertDialog,
@@ -284,7 +285,7 @@ function LibraryPage() {
           {filtered.map((p) => (
             <div
               key={p.id}
-              className="flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 hover:border-primary/40 transition"
+              className="flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 transition hover:border-primary/40"
             >
               <PartThumb category={p.category} src={p.imageUrl} alt={p.name} size="md" part={p} />
               <Badge variant="outline" className="font-mono text-[9px] uppercase tracking-widest">
@@ -299,7 +300,24 @@ function LibraryPage() {
                   )}
                   <AmazonPartLink part={p} className="min-w-0 font-medium" />
                 </div>
-                <p className="text-xs text-muted-foreground font-mono truncate">{partSummary(p)}</p>
+                <div className="mt-1 flex items-center gap-2">
+                  {p.visibility === "catalog" && (
+                    <Badge
+                      variant="outline"
+                      title={
+                        hasAmazonListing(p)
+                          ? "Opens the official Amazon product listing"
+                          : "Opens an Amazon search for this part"
+                      }
+                      className={`shrink-0 font-mono text-[9px] uppercase tracking-widest ${
+                        hasAmazonListing(p) ? "border-primary/40 text-primary" : "text-muted-foreground"
+                      }`}
+                    >
+                      {hasAmazonListing(p) ? "Amazon listing" : "Amazon search"}
+                    </Badge>
+                  )}
+                  <p className="min-w-0 truncate font-mono text-xs text-muted-foreground">{partSummary(p)}</p>
+                </div>
               </div>
               {p.price != null && (
                 <div className="flex flex-col items-end shrink-0">

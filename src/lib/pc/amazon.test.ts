@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { amazonPartUrl, hasAmazonListing } from "./amazon";
+import { amazonPartUrl, getAmazonListingPrice, hasAmazonListing } from "./amazon";
 
 describe("Amazon part links", () => {
   it("uses the official product page for a saved 10-character ASIN", () => {

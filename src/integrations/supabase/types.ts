@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -21,16 +21,17 @@ export type Database = {
           is_active: boolean
           name: string
           owner_id: string
-          parts: Json
+          parts: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           is_active?: boolean
           name: string
           owner_id: string
-          parts?: Json
+          parts?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -39,7 +40,7 @@ export type Database = {
           is_active?: boolean
           name?: string
           owner_id?: string
-          parts?: Json
+          parts?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -56,6 +57,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           asin?: string | null
           created_at?: string
@@ -93,18 +95,19 @@ export type Database = {
           asin: string | null
           category: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           owner_id: string | null
           price_updated_at: string | null
           updated_at: string
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           asin?: string | null
           category: string
           created_at?: string
-          data: Json
+          data: NonNullable<Json>
           id?: string
           owner_id?: string | null
           price_updated_at?: string | null
@@ -115,7 +118,7 @@ export type Database = {
           asin?: string | null
           category?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           owner_id?: string | null
           price_updated_at?: string | null
@@ -134,6 +137,7 @@ export type Database = {
           price: number | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           checked_at?: string
           currency?: string
@@ -167,7 +171,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

@@ -27,6 +27,7 @@ import { PartForm } from "@/components/pc/PartForm";
 import { partSummary } from "@/components/pc/partSummary";
 import { PartThumb } from "@/components/pc/PartThumb";
 import { PriceEditDialog } from "@/components/pc/PriceEditDialog";
+import { AmazonPartLink } from "@/components/pc/AmazonPartLink";
 import { Search, Plus, Pencil, Trash2, RefreshCw, DollarSign } from "lucide-react";
 import {
   AlertDialog,
@@ -296,7 +297,7 @@ function LibraryPage() {
                       {p.brand}
                     </span>
                   )}
-                  <span className="font-medium truncate">{p.name}</span>
+                  <AmazonPartLink part={p} className="min-w-0 font-medium" />
                 </div>
                 <p className="text-xs text-muted-foreground font-mono truncate">{partSummary(p)}</p>
               </div>

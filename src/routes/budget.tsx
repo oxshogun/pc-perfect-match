@@ -8,6 +8,7 @@ import { useParts, createBuild, saveBuild, setActiveBuildId } from "@/lib/pc/sto
 import { recommendBuild } from "@/lib/pc/recommend";
 import { CATEGORY_LABEL, CATEGORY_ORDER, type Part, type PartCategory } from "@/lib/pc/types";
 import { ZoomControls, useZoomControls } from "@/components/pc/three/ZoomControls";
+import { AmazonPartLink } from "@/components/pc/AmazonPartLink";
 
 const BuildViewer = lazy(() => import("@/components/pc/three/BuildViewer"));
 
@@ -171,7 +172,7 @@ function BudgetPage() {
                     <span className="w-24 shrink-0 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
                       {CATEGORY_LABEL[cat]}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-sm text-foreground">{part.name}</span>
+                    <AmazonPartLink part={part} className="min-w-0 flex-1 text-sm" />
                     <span className="flex shrink-0 items-center gap-2">
                       {part.hasOverride ? (
                         <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Cpu, HardDrive, MemoryStick, Power, Box, Fan, MonitorPlay, Wrench, Plus, X } from "lucide-react";
 import { partSummary } from "./partSummary";
 import { PartThumb } from "./PartThumb";
+import { AmazonPartLink } from "./AmazonPartLink";
 import type { LucideIcon } from "lucide-react";
 
 const ICONS: Record<PartCategory, LucideIcon> = {
@@ -71,7 +72,7 @@ export function PartSlot({ category, parts, onAdd, onRemove, multiple }: Props) 
                       {p.brand}
                     </span>
                   )}
-                  <span className="font-medium text-foreground truncate">{p.name}</span>
+                  <AmazonPartLink part={p} className="min-w-0 font-medium" />
                 </div>
                 <p className="mt-0.5 text-xs text-muted-foreground font-mono truncate">
                   {partSummary(p)}

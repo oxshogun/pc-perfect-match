@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { amazonPartUrl, getAmazonListingPrice, hasAmazonListing } from "./amazon";
+import { amazonPartUrl, getAmazonListingPrice, hasAmazonListing, matchesAmazonPartName } from "./amazon";
 import { formatUsd } from "./money";
 
 describe("Amazon part links", () => {
@@ -27,6 +27,13 @@ describe("Amazon part links", () => {
 });
 
 describe("Amazon listing prices", () => {
+  it("matches the exact Ryzen model rather than an X3D variant or bundle", () => {
+    assert.equal(matchesAmazonPartName("AMD Ryzen 9 9950X", "AMD Ryzen™ 9 9950X 16-Core, 32-Thread Unlocked Desktop Processor"), true);
+    assert.equal(matchesAmazonPartName("AMD Ryzen 9 9950X", "AMD Ryzen 9 9950X3D Processor"), false);
+    assert.equal(matchesAmazonPartName("AMD Ryzen 9 9950X", "AMD Ryzen 9 9950X Motherboard Bundle"), false);
+    assert.equal(matchesAmazonPartName("AMD Ryzen 9 9950X", "AMD Ryzen 9 9950X (Renewed)"), false);
+    assert.deepEqual(getAmazonListingPrice({ price: { value: 499, currency: "USD" } }), { value: 499, currency: "USD" });
+  });
   it("uses the current offer with cents, not the original list price", () => {
     assert.deepEqual(getAmazonListingPrice({
       buybox_winner: { price: { value: 429.99, currency: "USD" }, rrp: { value: 499 } },

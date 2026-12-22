@@ -7,6 +7,17 @@ export type AmazonListingPrice = {
   currency: string;
 };
 
+/** Conservative model matching: never confuse 9950X with 9950X3D or a bundle. */
+export function matchesAmazonPartName(name: string, title: unknown): boolean {
+  if (typeof title !== "string") return false;
+  const tokens = (text: string) => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  const required = tokens(name);
+  const actual = new Set(tokens(title));
+  if (!required.length || !required.every((token) => actual.has(token))) return false;
+  const excluded = /\b(bundle|renewed|refurbished|used|combo|motherboard)\b/i;
+  return !excluded.test(title) || excluded.test(name);
+}
+
 /** Reads only the current offer price from an Amazon product response. */
 export function getAmazonListingPrice(product: unknown): AmazonListingPrice | null {
   if (!product || typeof product !== "object") return null;

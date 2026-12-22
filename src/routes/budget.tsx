@@ -183,7 +183,11 @@ function BudgetPage() {
                         <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
                           amazon · {timeAgo(part.priceUpdatedAt)}
                         </span>
-                      ) : null}
+                      ) : (
+                        <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+                          catalog estimate
+                        </span>
+                      )}
                       <span className="font-mono text-sm tabular-nums text-primary">
                         {formatUsd(part.price ?? 0)}
                       </span>

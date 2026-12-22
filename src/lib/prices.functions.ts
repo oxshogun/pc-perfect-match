@@ -45,17 +45,20 @@ export const fetchAmazonPrices = createServerFn({ method: "POST" })
 
     const results: PriceResult[] = [];
     for (const item of data.items) {
-      const r = await fetchOne(item.asin, apiKey);
+      const { data: row, error: readError } = await context.supabase
+        .from("parts").select("data").eq("id", item.id).maybeSingle();
+      if (readError || !row) {
+        results.push({ id: item.id, asin: item.asin, error: "Part could not be loaded" });
+        continue;
+      }
+      const currentData = row.data as Record<string, unknown>;
+      const name = [currentData.brand, currentData.name].filter(Boolean).join(" ");
+      const r = await fetchOne(item.asin, apiKey, name);
       results.push({ id: item.id, ...r });
+      if (r.error?.includes("credentials were rejected")) break;
 
       if (r.price != null) {
         // Merge price + image into the row's data jsonb
-        const { data: row } = await context.supabase
-          .from("parts")
-          .select("data")
-          .eq("id", item.id)
-          .maybeSingle();
-        const currentData = (row?.data as Record<string, unknown>) ?? {};
         const nextData: Record<string, unknown> = { ...currentData, price: r.price };
         if (r.image) nextData.imageUrl = r.image;
         const { error } = await context.supabase
@@ -119,8 +122,9 @@ export const refreshCatalogPrices = createServerFn({ method: "POST" })
     const results: PriceResult[] = [];
     for (const item of data.items) {
       const hasAsin = item.asin && /^[A-Z0-9]{10}$/i.test(item.asin);
-      const r = hasAsin ? await fetchOne(item.asin!.toUpperCase(), apiKey) : await searchOne(item.name, apiKey);
+      const r = hasAsin ? await fetchOne(item.asin!.toUpperCase(), apiKey, item.name) : await searchOne(item.name, apiKey);
       results.push({ id: item.id, ...r, asin: r.asin || item.asin || "" });
+      if (r.error?.includes("credentials were rejected")) break;
       if (r.price == null) continue;
 
       const { data: row } = await context.supabase
@@ -174,6 +178,7 @@ export const fetchMyPrices = createServerFn({ method: "POST" })
     for (const item of data.items) {
       const r = await fetchOne(item.asin, apiKey);
       results.push({ id: item.id, ...r });
+      if (r.error?.includes("credentials were rejected")) break;
       if (r.price == null) continue;
 
       const { error } = await context.supabase.from("part_overrides").upsert(

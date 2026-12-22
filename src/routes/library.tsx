@@ -123,6 +123,7 @@ function LibraryPage() {
             },
           });
           results = results.concat(res.results);
+          if (res.results.some((r) => r.error?.includes("credentials were rejected"))) break;
           if (!silent) {
             toast.info(`Updated ${results.filter((r) => r.price != null).length} of ${targets.length}…`, {
               id: "catalog-price-progress",
@@ -141,9 +142,8 @@ function LibraryPage() {
       const ok = results.filter((r) => r.price != null).length;
       const failed = results.length - ok;
       if (!silent || ok > 0) {
-        toast.success(
-          `Updated ${ok} price${ok === 1 ? "" : "s"}${failed ? ` · ${failed} failed` : ""}`,
-        );
+        if (ok === 0) toast.error(results.find((r) => r.error)?.error ?? "No prices could be verified");
+        else toast.success(`Updated ${ok} price${ok === 1 ? "" : "s"}${failed ? ` · ${failed} could not be verified` : ""}`);
       }
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Refresh failed");
@@ -330,11 +330,11 @@ function LibraryPage() {
                     {formatUsd(p.price)}
                     {p.hasOverride && <span className="ml-1 text-[9px] uppercase tracking-widest text-muted-foreground">yours</span>}
                   </span>
-                  {p.priceUpdatedAt && (
-                    <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">
-                      {timeAgo(p.priceUpdatedAt)}
-                    </span>
-                  )}
+                  <span className="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">
+                    {p.hasOverride ? "Your price" : p.priceUpdatedAt && hasAmazonListing(p)
+                      ? `Amazon checked ${timeAgo(p.priceUpdatedAt)}`
+                      : "Not verified on Amazon"}
+                  </span>
                 </div>
               )}
 

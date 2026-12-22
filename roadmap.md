@@ -1,3 +1,4 @@
 # Current work
-- [x] Finish exact-listing Amazon price refresh and cents displays.
-- [x] Verify pricing rules with mocked provider responses and library/budget displays in the browser. No live refresh was run.
+- [x] Verify and correct the Ryzen 9 9950X price and direct Amazon listing.
+- [ ] Tighten exact-model matching, expose unverified prices, and check the app.
+- [ ] Verify and refresh the remaining 253 shared parts from product pages. Blocked by rejected Rainforest credentials; replacement was declined.

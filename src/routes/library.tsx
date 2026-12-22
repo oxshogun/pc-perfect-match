@@ -1,3 +1,4 @@
+import { formatUsd } from "@/lib/pc/money";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -47,6 +48,10 @@ export const Route = createFileRoute("/library")({
     meta: [
       { title: "Parts library — RIG.LAB" },
       { name: "description", content: "Manage your custom PC parts library." },
+      { property: "og:title", content: "Parts library — RIG.LAB" },
+      { property: "og:description", content: "Compare PC parts, Amazon listings and shared prices." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: LibraryPage,
@@ -322,7 +327,7 @@ function LibraryPage() {
               {p.price != null && (
                 <div className="flex flex-col items-end shrink-0">
                   <span className="font-mono text-sm text-primary">
-                    ${p.price}
+                    {formatUsd(p.price)}
                     {p.hasOverride && <span className="ml-1 text-[9px] uppercase tracking-widest text-muted-foreground">yours</span>}
                   </span>
                   {p.priceUpdatedAt && (

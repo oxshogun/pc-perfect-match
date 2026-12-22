@@ -1,3 +1,4 @@
+import { formatUsd } from "@/lib/pc/money";
 import { CATEGORY_LABEL, type Part, type PartCategory } from "@/lib/pc/types";
 import { CATEGORY_DESCRIPTION } from "@/lib/pc/guide";
 import { Button } from "@/components/ui/button";
@@ -79,7 +80,7 @@ export function PartSlot({ category, parts, onAdd, onRemove, multiple }: Props) 
                 </p>
               </div>
               {p.price != null && (
-                <span className="font-mono text-sm text-primary shrink-0">${p.price}</span>
+                <span className="font-mono text-sm text-primary shrink-0">{formatUsd(p.price)}</span>
               )}
               <button
                 onClick={() => onRemove(p.id)}

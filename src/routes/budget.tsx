@@ -1,3 +1,4 @@
+import { formatUsd } from "@/lib/pc/money";
 import { createFileRoute, Link, useNavigate, ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useMemo, useState } from "react";
 import { Boxes, Cpu, DollarSign, Sparkles, Zap } from "lucide-react";
@@ -75,7 +76,7 @@ function BudgetPage() {
     if (!rec) return;
     setBusy(true);
     try {
-      const created = await createBuild(`$${rec.price.toLocaleString()} build`);
+      const created = await createBuild(`${formatUsd(rec.price)} build`);
       await saveBuild({ ...created, parts: rec.buildParts });
       await setActiveBuildId(created.id);
       toast.success("Loaded into the workbench");
@@ -97,7 +98,7 @@ function BudgetPage() {
       </p>
       <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
         {priceFreshness
-          ? `Live Amazon prices · ${priceFreshness.count} parts · updated ${timeAgo(priceFreshness.latest)}`
+          ? `Amazon prices last checked · ${priceFreshness.count} parts · updated ${timeAgo(priceFreshness.latest)}`
           : "Shared list prices"}
       </p>
 
@@ -148,10 +149,10 @@ function BudgetPage() {
       ) : (
         <>
           <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-            <Stat label="Build total" value={`$${rec.price.toLocaleString()}`} accent />
+            <Stat label="Build total" value={formatUsd(rec.price)} accent />
             <Stat
               label="Headroom"
-              value={`$${Math.max(0, range[1] - rec.price).toLocaleString()}`}
+              value={formatUsd(Math.max(0, range[1] - rec.price))}
               sub="left in budget"
             />
             <Stat label="Tier" value={rec.tier.tier} sub={`score ${rec.tier.score}`} />
@@ -184,7 +185,7 @@ function BudgetPage() {
                         </span>
                       ) : null}
                       <span className="font-mono text-sm tabular-nums text-primary">
-                        ${(part.price ?? 0).toLocaleString()}
+                        {formatUsd(part.price ?? 0)}
                       </span>
                     </span>
                   </li>
@@ -196,7 +197,7 @@ function BudgetPage() {
                   Total
                 </span>
                 <span className="ml-auto font-mono text-lg font-bold tabular-nums text-primary">
-                  ${rec.price.toLocaleString()}
+                  {formatUsd(rec.price)}
                 </span>
               </div>
             </div>
